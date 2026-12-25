@@ -9,6 +9,8 @@ An interactive 3D pack opening that runs in the browser. Tear the pack, pull the
 - Arabic and English: add `?lang=ar` or `?lang=en`
 - Keys: `D` plays it by itself, `R` restarts, `L` switches language, `S` sound, `H` hides the controls
 
-Plain HTML, JavaScript and Three.js, with no build step. To run it on your computer: `python3 -m http.server`, then open http://localhost:8000
+On a phone the same link opens [`m/`](m), only the app screen. Spin the pack with a finger, tear its top edge, and tilt the phone to look around the card. Android phones also vibrate. iPhone Safari only allows a small tick on buttons. Three fingers on the screen show the frame rate. `?full` keeps the desert scene on a phone.
+
+Plain HTML, JavaScript and Three.js. `m/app.js` is a bundled copy for phones, the rest has no build step. To run it on your computer: `python3 -m http.server`, then open http://localhost:8000
 
 By [Abdoul Gaber](https://www.abdoulgaber.com). Third-party licences are in [`licenses`](licenses).
