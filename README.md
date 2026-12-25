@@ -2,7 +2,7 @@
 
 ![Sekhmet evolving, with the pulse rolling through the sand](cover.jpg)
 
-An interactive 3D pack opening that runs in the browser. Tear the pack, pull the card out of the sand, then hold to evolve the guardian.
+An interactive 3D pack opening that runs in the browser. Tear the pack, pull the card out of the sand, then hold to evolve the guardian. Four of them, each fully in 3D: Horus, Anubis, Sekhmet and Sobek.
 
 **Play it:** https://abdoulgaber.github.io/nile-guardians/
 
