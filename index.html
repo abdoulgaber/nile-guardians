@@ -24,8 +24,8 @@ button:focus-visible{outline:3px solid rgb(var(--c));outline-offset:3px}
 <style>
 /* the desert and the phone are one Blender render, the live screen sits exactly on its glass */
 #view{position:fixed;inset:0;overflow:hidden;overflow:clip;direction:ltr}
-#stage{position:absolute;left:50%;top:50%;height:100%;aspect-ratio:2.4;transform:translate(-50%,-50%);background:url(desert.webp) center/100% 100%,url(data:image/webp;base64,UklGRuYBAABXRUJQVlA4INoBAAAwCwCdASpIAB4APqE8mkmmIyKhNn26qMAUCWMAva2gEsu+H/vGKjrluw3X2TDvynVNPicFH31YphchFxIcSXWOfX2k4DrWffigsscmA/S7Pgu5fRbOumM8YGu43JZRk5uxQAD97TT1di71rTqAJgnsZtZq7aSPmEIZ3+Fwm65qgEy7UUoh+Rov8fBqJu/1t9FfvbKD9tvfh5q/w53x5oS4YB/qj7M7IgUxc9XnAS+ziz8VMCU7S+v8aPlBQJ1L1/Uu/xoRYi5pE23Kir4M4wr/0/VnKBXVbxxGw/GmB5l0sif4GWkIbwvogxilQ5Nq19QyDLlEKFBVirZddpL7/FsR6PxpdIF9WVirJCHbgQkX3a31Ai8QPzuXyNQm0IY1k5wcSqh1lHSK07YiuZXrWKi7CZSNPFC7LdDR7O/EFjgdh303InINqFEuNpyQi0J1P1mjs7iYACv9ua3UT/ZN3SEMnti7xCyo+7pLE6xjxer96BgpnpJlDKBkAjpXbnivUq5AIansZDHPJ8H+uVuAK+NQQEIBL4xN0++LQjP/nmK5mGycH88AGz7NmcE4lF9e/c+IodiBTenChkihG3dUOBA0n5VXpHqPO4hhHJ1/bdtPddyQVbPR9DQAAAA=) center/100% 100%}
-#stage::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 78% at 50% 50%,#0000 40%,#2a140566 100%)}
+#stage{position:absolute;left:50%;top:50%;height:108%;aspect-ratio:2.4;transform:translate(-50%,-50%);background:url(desert.webp) center/100% 100%,url(data:image/webp;base64,UklGRuYBAABXRUJQVlA4INoBAAAwCwCdASpIAB4APqE8mkmmIyKhNn26qMAUCWMAva2gEsu+H/vGKjrluw3X2TDvynVNPicFH31YphchFxIcSXWOfX2k4DrWffigsscmA/S7Pgu5fRbOumM8YGu43JZRk5uxQAD97TT1di71rTqAJgnsZtZq7aSPmEIZ3+Fwm65qgEy7UUoh+Rov8fBqJu/1t9FfvbKD9tvfh5q/w53x5oS4YB/qj7M7IgUxc9XnAS+ziz8VMCU7S+v8aPlBQJ1L1/Uu/xoRYi5pE23Kir4M4wr/0/VnKBXVbxxGw/GmB5l0sif4GWkIbwvogxilQ5Nq19QyDLlEKFBVirZddpL7/FsR6PxpdIF9WVirJCHbgQkX3a31Ai8QPzuXyNQm0IY1k5wcSqh1lHSK07YiuZXrWKi7CZSNPFC7LdDR7O/EFjgdh303InINqFEuNpyQi0J1P1mjs7iYACv9ua3UT/ZN3SEMnti7xCyo+7pLE6xjxer96BgpnpJlDKBkAjpXbnivUq5AIansZDHPJ8H+uVuAK+NQQEIBL4xN0++LQjP/nmK5mGycH88AGz7NmcE4lF9e/c+IodiBTenChkihG3dUOBA0n5VXpHqPO4hhHJ1/bdtPddyQVbPR9DQAAAA=) center/100% 100%}
+#stage::before{content:"";position:absolute;inset:0 -100%;background:radial-gradient(15.34% 78% at 50% 50%,#0000 40%,#2a140566 100%)}
 #stage{isolation:isolate}#stage::before,#spill{z-index:1}#phone{z-index:2}#dune{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .14s;pointer-events:none;z-index:0}
 #spill{position:absolute;left:50%;top:50%;width:34%;height:112%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(var(--c),.55),rgba(var(--c),.16) 62%,transparent);mix-blend-mode:soft-light;pointer-events:none}
 #phone{position:absolute;left:50%;top:50%;width:15.62%;height:81.35%;transform:translate(-50%,-50%)}
@@ -86,18 +86,28 @@ body.awake #ctl,#ctl:focus-within{opacity:1}
 @media(max-width:620px){body{background:#000}#stage{width:100%;aspect-ratio:auto;background:none}#stage::before,#spill,#glare{display:none}#phone{width:100%;height:100%}#scr{border-radius:0}#isl,#bar{display:none}#ttl{top:13%}
  #lang{color:#fff;right:auto;left:10px;top:max(12px,env(safe-area-inset-top))}
  #ctl{opacity:1;top:max(12px,env(safe-area-inset-top));bottom:auto;right:12px}#ctl button{color:#fff}#ctl #demo,#ctl #rst{display:none}body:has(#stats.on) #ctl{opacity:0;pointer-events:none}}
+/* evening: the sand cools down and the light of the guardian runs over the ridges */
+.far{position:absolute;top:0;width:100%;height:100%;background:url(desert.webp) center/100% 100%;transform:scaleX(-1)}.far.l{right:calc(100% - 1px)}.far.r{left:calc(100% - 1px)}
+@media(max-aspect-ratio:2.55/1){.far{display:none}}
+#dusk,#spill,#glow{pointer-events:none;z-index:1}
+#dusk{position:absolute;inset:0 -100%;background:radial-gradient(closest-side,#94707a 0,#574372 32%,#2b2658 70%,#1c1a42 100%);background-size:46% 150%;background-position:50% 50%;background-repeat:no-repeat;background-color:#1c1a42;mix-blend-mode:multiply;opacity:calc(var(--dusk,0)*.86)}
+#spill{width:62%;height:165%;background:radial-gradient(closest-side,rgb(var(--c)),rgba(var(--c),.5) 42%,rgba(var(--c),.16) 72%,transparent);mix-blend-mode:color-dodge;opacity:calc(var(--lit,.16)*var(--dusk,0)*.72)}
+#glow{position:absolute;left:50%;top:50%;width:60%;height:160%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgb(var(--c)),rgba(var(--c),.55) 50%,transparent);mix-blend-mode:color;opacity:calc(.05 + var(--lit,.16)*(.12 + var(--dusk,0)*.50))}
+@media(min-width:621px){#lang,#ctl{color:#fff4e0;background:#24130696;border-radius:22px;padding:0 5px;backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffe9c81f}
+#lang button{opacity:.62}#lang button:hover{opacity:1}#ctl button{color:inherit;opacity:.8}#ctl button:hover,#ctl button:focus-visible{background:#fff5e224}}
+@media(max-width:620px){#dusk,#glow,.far{display:none}}
 body.clean #lang{opacity:0;pointer-events:none}body.clean #ctl{opacity:0;pointer-events:none}
 /* what the evolution added */
 .s.up em .tx{background:linear-gradient(100deg,transparent 44%,#fff 50%,transparent 56%) 130% 0/260% 100% no-repeat,linear-gradient(180deg,#b9ffcb 22%,#2dff72 78%)}
 .s.up em{filter:drop-shadow(0 0 1.6cqw #10ff5e66) drop-shadow(0 1px 2px #001a08b0)}
 @media(prefers-reduced-motion:reduce){.s b i{animation-duration:.01s!important}}
 </style>
-<div id="view"><div id="stage"><div id="spill"></div><div id="phone"><div id="scr">
+<div id="view"><div id="stage"><i class="far l"></i><i class="far r"></i><div id="dusk"></div><div id="spill"></div><div id="glow"></div><div id="phone"><div id="scr">
  <div id="msg">جارٍ تجهيز الباك…</div>
  <div id="isl"></div>
  <div class="t" id="ttl"><b>باك حراس النيل</b><span>حارس واحد بتقييم ٨٠ أو أعلى</span></div>
  <div id="wait" role="status">جارٍ تجهيز سخمت…</div>
- <div class="t" id="hint">اسحب طرف الباك لفتحه</div>
+ <div class="t" id="hint">لفّ الباك، ثم اسحب أعلاه لفتحه</div>
  <div id="pick" role="group" aria-label="اختر الباك"></div>
  <div class="t" id="tease"></div>
  <div id="nm"><b>صقر إدفو</b><span id="lvl">مستوى ٧</span></div>
@@ -115,5 +125,5 @@ body.clean #lang{opacity:0;pointer-events:none}body.clean #ctl{opacity:0;pointer
 <div id="ctl"><button id="demo" title="Play by itself (D)" aria-label="Play by itself"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button><button id="rst" title="Restart (R)" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.5-5.600M4.5 4v4.5H9"/></svg></button><button id="snd" title="Sound off (S)" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="w" d="M15.5 9a4.200 4.200 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="m16 9.5 5 5m0-5-5 5"/></svg></button></div>
 
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/"}}</script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?02ec5ce7"></script>
 </body></html>
